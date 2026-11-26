@@ -64,7 +64,7 @@
 //Vunnen runda
 
 
-    var pacman = {x: 800, y: 600, size: 30, speed: 5, color: "yellow"}
+    var pacman = {x: 800, y: 650, size: 20, speed: 5, color: "yellow"}
     var enemies = [         //arrayer till spökena
       {x: 780, y: 410, color: "red", speed: 3}, //blinky
       {x: 850, y: 410, color: "#2962FF", speed: 2.5 }, //inky
@@ -75,7 +75,7 @@
 
     function drawPacman(){          //hur pacman är uppbyggd
       circle(pacman.x, pacman.y, pacman.size, pacman.color)
-      triangle(pacman.x, pacman.y, pacman.x + 30, pacman.y - 20, pacman.x + 30, pacman.y + 20, "black")
+      triangle(pacman.x, pacman.y, pacman.x + 20, pacman.y - 10, pacman.x + 20, pacman.y + 10, "black")
     }
 
     function drawEnemies(){        //loop så att det blir så många spöken jag har gjort i arrayen
@@ -87,15 +87,15 @@
     function drawEnemy(x, y, color) {       //hur spökena är uppbyggda
       save();
       translate(x, y);  
-      circle(0, 0, 25, color)
-        rectangle(- 25, 0, 50,+ 50, color)
-        oval(- 10, 0, 7, 9, "white")
-        oval(+ 10, 0, 7, 9, "white")
-        circle(- 14, 0, 4, "blue")
-        circle(+ 6, 0, 4, "blue")
-        oval(- 15, + 50, 6, 9, "black")
-        oval(0, + 50, 6, 9, "black")
-        oval(+ 15, + 50, 6, 9, "black")
+      circle(0, 0, 20, color)
+        rectangle(- 20, 0, 40,+ 40, color)
+        oval(- 10, 0, 6, 8, "white")
+        oval(+ 10, 0, 6, 8, "white")
+        circle(- 13, 0, 4, "blue")
+        circle(+ 7, 0, 4, "blue")
+        oval(- 13, + 40, 5, 8, "black")
+        oval(+ 13, + 40, 5, 8, "black")
+        oval(0, + 40, 5, 8, "black")
         restore();
 
     }
@@ -133,6 +133,7 @@
         rectangle(980, 480, 20, - 120, "blue")
         rectangle(630, 350, 100, 20, "blue")
         rectangle(1000, 350, - 100, 20, "blue")
+        rectangle(630, 570, 370, 20, "blue")
 
         
         drawEnemies()
