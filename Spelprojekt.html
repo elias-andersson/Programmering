@@ -118,11 +118,11 @@
       {x: 500, y: 686, b: 620, h: 14},
       {x: 810, y: 80, b: 14, h: 110},
       {x: 810, y: 588, b: 14, h: 60},
-      {x: 556, y: 136, b: 84, h: 14},
-      {x: 556, y: 136, b: 14, h: 57},
-      {x: 626, y: 136, b: 14, h: 57},
-      {x: 556, y: 179, b: 84, h: 14},
-      {x: 671, y: 136, b: 95, h: 14},
+      {x: 552, y: 130, b: 84, h: 14},
+      {x: 552, y: 136, b: 14, h: 57},
+      {x: 622, y: 136, b: 14, h: 57},
+      {x: 552, y: 179, b: 84, h: 14},
+      {x: 671, y: 130, b: 95, h: 14},
       {x: 671, y: 136, b: 14, h: 57},
       {x: 752, y: 136, b: 14, h: 57},
       {x: 671, y: 179, b: 95, h: 14},
@@ -148,7 +148,7 @@
       {x: 1001, y: 275, b: 14, h: 60},
       {x: 1001, y: 321, b: 119, h: 14},
       {x: 718, y: 335, b: 75, h: 14},
-      {x: 840, y: 335, b: 70, h: 14},     //dfgh
+      {x: 840, y: 335, b: 70, h: 14},    
       {x: 718, y: 335, b: 14, h: 88},
       {x: 904, y: 335, b: 14, h: 88},
       {x: 718, y: 423, b: 200, h: 14},
@@ -183,7 +183,20 @@
     ]
 
    
-    
+    function hitsWall(x, y) {
+  for(var i = 0; i < walls.length; i++) {
+    var wallX = 810 + (walls[i].x - 810) * 1.3
+    var wallY = 20 + (walls[i].y - 80) * 1.3
+    var wallWidth = walls[i].b * 1.3
+    var wallHeight = walls[i].h * 1.3
+
+    if(x + pacman.size > wallX && x - pacman.size < wallX + wallWidth &&
+      y + pacman.size > wallY && y - pacman.size < wallY + wallHeight) {
+      return true
+    }
+  }
+  return false
+}
 
     function update() {
         clearScreen()
@@ -209,18 +222,26 @@
         drawEnemies()
         drawPacman()
 
-        if(keyboard.w){           //kontroller till pacman
-          pacman.y = pacman.y - pacman.speed
-        }
-        if(keyboard.s) {
-          pacman.y = pacman.y + pacman.speed
-        }
-        if(keyboard.a) {
-          pacman.x = pacman.x - pacman.speed
-        }
-        if(keyboard.d) {
-          pacman.x = pacman.x + pacman.speed
-        }
+        if(keyboard.w) {
+  if(!hitsWall(pacman.x, pacman.y - pacman.speed)) {
+    pacman.y = pacman.y - pacman.speed
+  }
+}
+if(keyboard.s) {
+  if(!hitsWall(pacman.x, pacman.y + pacman.speed)) {
+    pacman.y = pacman.y + pacman.speed
+  }
+}
+if(keyboard.a) {
+  if(!hitsWall(pacman.x - pacman.speed, pacman.y)) {
+    pacman.x = pacman.x - pacman.speed
+  }
+}
+if(keyboard.d) {
+  if(!hitsWall(pacman.x + pacman.speed, pacman.y)) {
+    pacman.x = pacman.x + pacman.speed
+  }
+}
     //      for (var i = 0; i < enemies.length; i++) {
 
      
