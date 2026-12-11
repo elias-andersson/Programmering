@@ -63,10 +63,16 @@
 //OM alla prickar är uppätna
 //Vunnen runda
 
+// ===== DOKUMENTERAD BUGG =====
+// Bugg: (kort beskrivning av vad som var fel)
+// Felsort: (syntaxfel / körningsfel / logiskt fel)
+// Så hittade jag den: (felmeddelande? console.log? jämförelse med en rad som fungerade?)
+// Så löste jag den: (vad ändrade du?)
 
-    var pacman = {x: 850, y: 650, size: 20, speed: 5, color: "yellow"}
+
+    var pacman = {x: 820, y: 650, size: 15, speed: 5, color: "yellow"}
     var enemies = [         //arrayer till spökena
-      {x: 860, y: 300, color: "red", speed: 3}, //blinky
+      {x: 820, y: 310, color: "red", speed: 3}, //blinky
       {x: 820, y: 410, color: "#2962FF", speed: 2.5 }, //inky
       {x: 900, y: 410, color: "orange", speed: 2}, //clyde
       {x: 740, y: 410, color: "pink", speed: 2} //pinky
@@ -87,15 +93,15 @@
     function drawEnemy(x, y, color) {       //hur spökena är uppbyggda
       save();
       translate(x, y);  
-      circle(0, 0, 20, color)
-        rectangle(- 20, 0, 40,+ 40, color)
-        oval(- 10, 0, 6, 8, "white")
-        oval(+ 10, 0, 6, 8, "white")
-        circle(- 13, 0, 4, "blue")
-        circle(+ 7, 0, 4, "blue")
-        oval(- 13, + 40, 5, 8, "black")
-        oval(+ 13, + 40, 5, 8, "black")
-        oval(0, + 40, 5, 8, "black")
+      circle(0, 0, 15, color)
+        rectangle(- 15, 0, 30,+ 30, color)
+        oval(- 10, 0, 5, 7, "white")
+        oval(+ 10, 0, 5, 7, "white")
+        circle(- 12, 0, 3, "blue")
+        circle(+ 7, 0, 3, "blue")
+        oval(- 10, + 30, 4, 7, "black")
+        oval(+ 10, + 30, 4, 7, "black")
+        oval(0, + 30, 4, 7, "black")
         restore();
 
     }
@@ -138,7 +144,7 @@
       {x: 733, y: 224, b: 155, h: 14},
       {x: 986, y: 224, b: 80, h: 14},
       {x: 680, y: 228, b: 14, h: 114},
-      {x: 940, y: 224, b: 14, h: 114},
+      {x: 950, y: 224, b: 14, h: 114},
       {x: 810, y: 224, b: 14, h: 58},
       {x: 690, y: 280, b: 80, h: 14},
       {x: 500, y: 275, b: 119, h: 14},
@@ -182,6 +188,14 @@
       {x: 861, y: 635, b: 89, h: 14}
     ]
 
+    var dots = [
+    {x: 800, y: 650},
+    {x: 780, y: 650}, 
+    {x: 760, y: 650},
+    {x: 740, y: 650}, 
+    {x: 720, y: 650}
+    ]
+
    
     function hitsWall(x, y) {
   for(var i = 0; i < walls.length; i++) {
@@ -216,6 +230,16 @@
         
         for(var i = 0; i < walls.length; i++) {
           rectangle(810 + (walls[i].x - 810) * 1.3, 20 + (walls[i].y - 80) * 1.3, walls[i].b * 1.3, walls[i].h * 1.3, wallColor)
+        }
+
+        for(var i = 0; i < dots.length; i++) {
+          circle(dots[i].x, dots[i].y, 5, "white")
+        }
+
+        for(var i = 0; i < dots.length; i++) {
+          if(distance(pacman.x, pacman.y, dots[i].x, dots[i].y) < 15){
+            dots.splice(i, 1)
+          }
         }
 
         
